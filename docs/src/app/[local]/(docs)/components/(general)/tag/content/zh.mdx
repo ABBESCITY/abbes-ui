@@ -1,0 +1,101 @@
+import { CheckIcon, CircleIcon, ClockIcon } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
+
+import { Demo } from '@/components/custom/Demo';
+
+export const usageCode = `<Badge>默认</Badge>
+<Badge variant="secondary">次要</Badge>
+<Badge variant="outline">描边</Badge>`;
+
+export const statusCode = `<Badge variant="outline" className="text-success">
+  <CheckIcon /> 生效
+</Badge>
+<Badge variant="outline" className="text-warn">
+  <ClockIcon /> 待处理
+</Badge>
+<Badge variant="outline" className="text-muted-foreground">
+  <CircleIcon /> 已归档
+</Badge>`;
+
+export const variantsCode = `<Badge variant="default">默认</Badge>
+<Badge variant="secondary">次要</Badge>
+<Badge variant="destructive">危险</Badge>
+<Badge variant="outline">描边</Badge>
+<Badge variant="ghost">幽灵</Badge>
+<Badge variant="link">链接</Badge>`;
+
+export const compositionCode = `<div className="flex items-center gap-2">
+  <span className="text-sm">order-1024</span>
+  <Badge variant="outline">新建</Badge>
+</div>`;
+
+## 安装
+
+标签随 Abbes UI 组件包一起发布：
+
+```bash
+pnpm add @abbes-ui/react @abbes-ui/token
+```
+
+## 用法
+
+`variant` 决定标签的视觉强调程度，从实心药丸到纯文字标签：
+
+<Demo code={usageCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge>默认</Badge>
+    <Badge variant="secondary">次要</Badge>
+    <Badge variant="outline">描边</Badge>
+  </div>
+</Demo>
+
+## 状态
+
+把图标与标签搭配，用来描述记录或操作的状态：
+
+<Demo code={statusCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge variant="outline" className="text-success">
+      <CheckIcon /> 生效
+    </Badge>
+    <Badge variant="outline" className="text-warn">
+      <ClockIcon /> 待处理
+    </Badge>
+    <Badge variant="outline" className="text-muted-foreground">
+      <CircleIcon /> 已归档
+    </Badge>
+  </div>
+</Demo>
+
+## 变体
+
+<Demo code={variantsCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge variant="default">默认</Badge>
+    <Badge variant="secondary">次要</Badge>
+    <Badge variant="destructive">危险</Badge>
+    <Badge variant="outline">描边</Badge>
+    <Badge variant="ghost">幽灵</Badge>
+    <Badge variant="link">链接</Badge>
+  </div>
+</Demo>
+
+## 组合
+
+标签属于低强调元素，组合时保持周围内容易读：
+
+<Demo code={compositionCode}>
+  <div className="flex items-center gap-2">
+    <span className="text-sm">order-1024</span>
+    <Badge variant="outline">新建</Badge>
+  </div>
+</Demo>
+
+## 属性
+
+| 属性        | 类型                                                                        | 默认值      | 说明                       |
+| ----------- | --------------------------------------------------------------------------- | ----------- | -------------------------- |
+| `variant`   | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | 视觉强调程度               |
+| `className` | `string`                                                                    | -           | 追加到根元素的类名         |
+| `render`    | `ReactElement \| (props) => ReactElement`                                    | -           | 渲染为其他元素             |

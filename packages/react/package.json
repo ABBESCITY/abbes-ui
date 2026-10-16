@@ -8,7 +8,8 @@
   "author": "GWR",
   "license": "ISC",
   "exports": {
-    "/button": "./src/components/button/index.ts"
+    ".": "./src/index.ts",
+    "./button": "./src/components/button/index.ts"
   },
   "peerDependencies": {
     "react": "^17 || ^18 || ^19",

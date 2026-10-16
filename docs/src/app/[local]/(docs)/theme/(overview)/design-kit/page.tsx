@@ -1,28 +1,28 @@
-import { getTranslations } from 'next-intl/server';
+'use client';
 
+import { useTranslations } from 'next-intl';
+
+import { PageLayout } from '@/components/layout/page/layout';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getLocalNav } from '@/lib/i18n/nav';
+
+import { useLocalNav } from '@/hooks/useLocalNav';
 import { getNavItems } from '@/lib/utils';
 
-export default async function DesignKitPage() {
-  const [nav, t] = await Promise.all([getLocalNav('docs.theme'), getTranslations('docs.theme.comingSoon')]);
+export default function DesignKitPage() {
+  const nav = useLocalNav('docs.theme');
+  const t = useTranslations('docs.theme.comingSoon');
   const item = getNavItems(nav).find((entry) => entry.href === '/theme/design-kit');
 
   if (!item) return null;
 
   return (
-    <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">{item.title}</h1>
-        <p className="max-w-2xl text-muted-foreground">{item.description}</p>
-      </header>
-
+    <PageLayout title={item.title} description={item.description}>
       <Card>
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
       </Card>
-    </div>
+    </PageLayout>
   );
 }

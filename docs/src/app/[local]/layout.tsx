@@ -1,14 +1,17 @@
+import { Geist } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { getLocale, getMessages } from 'next-intl/server';
 
-import { ThemeProvider } from 'next-themes';
+import { ThemeProvider } from '@teispace/next-themes';
+import { ThemeProvider as AbbesThemeProvider } from '@abbes-ui/react';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 
+import StoreProvider from '@/components/function/StorProvider';
 import { SiteHeader } from '@/components/layout/root/header/site-header';
 
 import { routing } from '@/lib/i18n/routing';
 import { siteConfig } from '@/config/site-config';
-import { Geist } from 'next/font/google';
+import { darkThemeToken } from '@/styles/theme';
 
 import './layout.css';
 import '@/styles/globals.css';
@@ -47,14 +50,18 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
     <html lang={locale} suppressHydrationWarning className={fontSans.variable}>
       <body className="min-h-svh bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-            <div data-slot="root-layout" className="flex min-h-svh flex-col">
-              <SiteHeader />
-              <main id="content" className="flex-1">
-                {children}
-              </main>
-            </div>
-          </ThemeProvider>
+          <StoreProvider>
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+              <AbbesThemeProvider token={darkThemeToken}>
+                <div data-slot="root-layout" className="flex min-h-svh flex-col">
+                  <SiteHeader />
+                  <main id="content" className="flex-1">
+                    {children}
+                  </main>
+                </div>
+              </AbbesThemeProvider>
+            </ThemeProvider>
+          </StoreProvider>
         </NextIntlClientProvider>
       </body>
     </html>

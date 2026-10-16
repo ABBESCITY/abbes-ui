@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useMemo } from 'react';
 import { assignInlineVars } from '@vanilla-extract/dynamic';
 import { createGlobalThemeContract, injectStyle, Token } from '@abbes-ui/token';
@@ -42,7 +44,7 @@ export function ThemeProvider({ token, children }: ThemeProviderProps) {
 
   useEffect(() => {
     const cusStyle = assignInlineVars(colorsVars, { color: cusColors } as any);
-    const presetStyle = assignInlineVars(TokenVars, { ...token, color: presetColors } as any);
+    const presetStyle = assignInlineVars(TokenVars as any, { ...token, color: presetColors } as any);
 
     const colorDynamicStyle = Object.keys(accentColors).reduce((css, key: string) => {
       css[`[data-color="${key}"]`] = assignInlineVars(ColorTokenVars, allColorVars[key]);

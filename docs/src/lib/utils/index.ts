@@ -1,4 +1,4 @@
-import type { NavItem } from '@/types';
+import type { NavItem } from '@/types/nav';
 
 export { cn } from 'cn';
 

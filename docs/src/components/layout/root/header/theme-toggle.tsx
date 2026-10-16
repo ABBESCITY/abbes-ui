@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import * as React from 'react';
-import { useTheme } from 'next-themes';
+import { useTheme } from '@teispace/next-themes';
 import { useTranslations } from 'next-intl';
 import { MonitorIcon, MoonIcon, SunIcon, type LucideIcon } from 'lucide-react';
 import { cn } from 'cn';
@@ -61,7 +62,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       <DropdownMenuContent align="end" className="w-36">
         <DropdownMenuHeading>{t('label')}</DropdownMenuHeading>
         <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup value={value} onValueChange={setTheme}>
+        <DropdownMenuRadioGroup value={value} onValueChange={setTheme as any}>
           {themes.map((item) => (
             <DropdownMenuRadioItem key={item.value} value={item.value}>
               <item.icon />

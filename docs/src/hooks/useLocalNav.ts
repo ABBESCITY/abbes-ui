@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { buildNav } from '@/lib/nav/docs-nav';
-import type { NavItem, TranslateFn } from '@/types';
+import type { NavItem, TranslateFn } from '@/types/nav';
 
 export type UseLocalNavOptions = {
   withDescription?: boolean;

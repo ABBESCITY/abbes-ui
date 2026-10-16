@@ -54,6 +54,15 @@
     }
   },
   "docs": {
+    "demo": {
+      "preview": "Preview",
+      "code": "Code",
+      "showCode": "Show code",
+      "hideCode": "Hide code",
+      "expandCode": "Expand code",
+      "openStackBlitz": "Open in StackBlitz",
+      "openCodeSandbox": "Open in CodeSandbox"
+    },
     "components": {
       "title": "Components",
       "children": {
@@ -82,20 +91,8 @@
       },
       "pages": {
         "button": {
-          "badge": "React",
           "title": "Button",
-          "description": "Actions and form submits with token-driven variants. Every button ships with typed props and a cva recipe so you can restyle without forking.",
-          "browse": "Browse variants",
-          "cards": {
-            "variants": {
-              "title": "Variants",
-              "description": "Default, outline, secondary and destructive styles driven by theme tokens."
-            },
-            "sizes": {
-              "title": "Sizes",
-              "description": "From xs to lg, each size stays aligned to the spacing scale."
-            }
-          }
+          "description": "Actions and form submits with token-driven variants. Every button ships with typed props and a cva recipe so you can restyle without forking."
         },
         "tag": {
           "badge": "React",
@@ -154,6 +151,10 @@
     },
     "theme": {
       "title": "Theme",
+      "fontFamily": {
+        "label": "Font family",
+        "change": "Change font family"
+      },
       "children": {
         "overview": {
           "title": "Overview",

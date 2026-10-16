@@ -21,7 +21,7 @@ import { getLocalNav } from '@/lib/i18n/nav';
 import { Link } from '@/lib/i18n/navigation';
 import { getNavItems } from '@/lib/utils';
 
-import type { NavIcon } from '@/types';
+import type { NavIcon } from '@/types/nav';
 
 const navIcons: Record<NavIcon, LucideIcon> = {
   theme: PaletteIcon,
@@ -69,12 +69,7 @@ export default async function DocsHomePage() {
         <p className="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">{siteConfig.description}</p>
 
         <div className="flex flex-col items-center gap-3 sm:flex-row">
-          <Button
-            size="lg"
-            className={heroCtaClassName}
-            nativeButton={false}
-            render={<Link href={quickStartHref} />}
-          >
+          <Button size="lg" className={heroCtaClassName} nativeButton={false} render={<Link href={quickStartHref} />}>
             {t('getStarted')}
             <ArrowRightIcon />
           </Button>
@@ -173,12 +168,13 @@ export default async function DocsHomePage() {
 
             return (
               <Card key={key} size="sm" className="h-full gap-3 p-3 [--card-spacing:--spacing(5)]">
-                <span aria-hidden className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span
+                  aria-hidden
+                  className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                >
                   <Icon className="size-4" />
                 </span>
-                <h3 className="font-heading text-base leading-snug font-medium">
-                  {t(`features.items.${key}.title`)}
-                </h3>
+                <h3 className="font-heading text-base leading-snug font-medium">{t(`features.items.${key}.title`)}</h3>
                 <p className="text-pretty text-sm text-muted-foreground">{t(`features.items.${key}.description`)}</p>
               </Card>
             );
@@ -195,12 +191,7 @@ export default async function DocsHomePage() {
         </h2>
         <p className="max-w-xl text-pretty text-muted-foreground">{t('cta.description')}</p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button
-            size="lg"
-            className={heroCtaClassName}
-            nativeButton={false}
-            render={<Link href={quickStartHref} />}
-          >
+          <Button size="lg" className={heroCtaClassName} nativeButton={false} render={<Link href={quickStartHref} />}>
             {t('getStarted')}
             <ArrowRightIcon />
           </Button>

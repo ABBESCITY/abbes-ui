@@ -54,6 +54,15 @@
     }
   },
   "docs": {
+    "demo": {
+      "preview": "预览",
+      "code": "代码",
+      "showCode": "显示代码",
+      "hideCode": "隐藏代码",
+      "expandCode": "展开代码",
+      "openStackBlitz": "在 StackBlitz 中打开",
+      "openCodeSandbox": "在 CodeSandbox 中打开"
+    },
     "components": {
       "title": "组件",
       "children": {
@@ -82,20 +91,8 @@
       },
       "pages": {
         "button": {
-          "badge": "React",
           "title": "按钮",
-          "description": "用于操作与表单提交的按钮，基于令牌驱动变体。每个按钮都提供类型化属性与 cva recipe，无需 fork 即可重新设计样式。",
-          "browse": "浏览变体",
-          "cards": {
-            "variants": {
-              "title": "变体",
-              "description": "默认、描边、次级与危险样式，全部由主题令牌驱动。"
-            },
-            "sizes": {
-              "title": "尺寸",
-              "description": "从 xs 到 lg，每种尺寸都与间距阶梯保持一致。"
-            }
-          }
+          "description": "用于操作与表单提交的按钮，基于令牌驱动变体。每个按钮都提供类型化属性与 cva recipe，无需 fork 即可重新设计样式。"
         },
         "tag": {
           "badge": "React",
@@ -154,6 +151,10 @@
     },
     "theme": {
       "title": "主题",
+      "fontFamily": {
+        "label": "字体",
+        "change": "更换字体"
+      },
       "children": {
         "overview": {
           "title": "概览",

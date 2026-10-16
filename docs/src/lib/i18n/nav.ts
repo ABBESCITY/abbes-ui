@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { buildNav } from '@/lib/nav/docs-nav';
-import type { NavItem, TranslateFn } from '@/types';
+import type { NavItem, TranslateFn } from '@/types/nav';
 
 type BuildOptions = { withDescription?: boolean };
 

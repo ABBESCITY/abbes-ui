@@ -1,4 +1,4 @@
-import type { NavItem, NavRoute, NavRouteItem, TranslateFn } from '@/types';
+import type { NavItem, NavRoute, NavRouteItem, TranslateFn } from '@/types/nav';
 
 type BuildOptions = { withDescription?: boolean };
 

@@ -1,0 +1,101 @@
+import { CheckIcon, CircleIcon, ClockIcon } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
+
+import { Demo } from '@/components/custom/Demo';
+
+export const usageCode = `<Badge>Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="outline">Outline</Badge>`;
+
+export const statusCode = `<Badge variant="outline" className="text-success">
+  <CheckIcon /> Active
+</Badge>
+<Badge variant="outline" className="text-warn">
+  <ClockIcon /> Pending
+</Badge>
+<Badge variant="outline" className="text-muted-foreground">
+  <CircleIcon /> Archived
+</Badge>`;
+
+export const variantsCode = `<Badge variant="default">Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="destructive">Destructive</Badge>
+<Badge variant="outline">Outline</Badge>
+<Badge variant="ghost">Ghost</Badge>
+<Badge variant="link">Link</Badge>`;
+
+export const compositionCode = `<div className="flex items-center gap-2">
+  <span className="text-sm">order-1024</span>
+  <Badge variant="outline">New</Badge>
+</div>`;
+
+## Installation
+
+Tags ship with the Abbes UI components package:
+
+```bash
+pnpm add @abbes-ui/react @abbes-ui/token
+```
+
+## Usage
+
+`variant` decides the visual weight, from a filled pill to a plain label:
+
+<Demo code={usageCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge>Default</Badge>
+    <Badge variant="secondary">Secondary</Badge>
+    <Badge variant="outline">Outline</Badge>
+  </div>
+</Demo>
+
+## Status
+
+Pair a tag with an icon to describe the state of a record or an action:
+
+<Demo code={statusCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge variant="outline" className="text-success">
+      <CheckIcon /> Active
+    </Badge>
+    <Badge variant="outline" className="text-warn">
+      <ClockIcon /> Pending
+    </Badge>
+    <Badge variant="outline" className="text-muted-foreground">
+      <CircleIcon /> Archived
+    </Badge>
+  </div>
+</Demo>
+
+## Variants
+
+<Demo code={variantsCode}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Badge variant="default">Default</Badge>
+    <Badge variant="secondary">Secondary</Badge>
+    <Badge variant="destructive">Destructive</Badge>
+    <Badge variant="outline">Outline</Badge>
+    <Badge variant="ghost">Ghost</Badge>
+    <Badge variant="link">Link</Badge>
+  </div>
+</Demo>
+
+## Composition
+
+Tags are low emphasis, so keep the surrounding content readable:
+
+<Demo code={compositionCode}>
+  <div className="flex items-center gap-2">
+    <span className="text-sm">order-1024</span>
+    <Badge variant="outline">New</Badge>
+  </div>
+</Demo>
+
+## Props
+
+| Prop        | Type                                                                       | Default     | Description                       |
+| ----------- | -------------------------------------------------------------------------- | ----------- | --------------------------------- |
+| `variant`   | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Visual weight                     |
+| `className` | `string`                                                                   | -           | Class appended to the root element |
+| `render`    | `ReactElement \| (props) => ReactElement`                                   | -           | Render as another element         |

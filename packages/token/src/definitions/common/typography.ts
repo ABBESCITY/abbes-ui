@@ -24,13 +24,15 @@ export const LabelContract = {
   small: { fontSize: null, fontWeight: null },
 };
 
-type TypographyType<T> = {
+export type TypographyType<T> = {
   fontSize: T;
   fontWeight: T;
 };
 
-export type DisplayTypographyScheme<T> = Record<keyof typeof DisplayContract, TypographyType<T>>;
-export type HeadlineTypographyScheme<T> = Record<keyof typeof HeadlineContract, TypographyType<T>>;
-export type TitleTypographyScheme<T> = Record<keyof typeof TitleContract, TypographyType<T>>;
-export type BodyTypographyScheme<T> = Record<keyof typeof BodyContract, TypographyType<T>>;
-export type LabelTypographyScheme<T> = Record<keyof typeof LabelContract, TypographyType<T>>;
+export type TypographyStruct = 'large' | 'medium' | 'small';
+
+export type DisplayTypographyScheme<T> = Record<TypographyStruct, TypographyType<T>>;
+export type HeadlineTypographyScheme<T> = Record<TypographyStruct, TypographyType<T>>;
+export type TitleTypographyScheme<T> = Record<TypographyStruct, TypographyType<T>>;
+export type BodyTypographyScheme<T> = Record<TypographyStruct, TypographyType<T>>;
+export type LabelTypographyScheme<T> = Record<TypographyStruct, TypographyType<T>>;

@@ -1,0 +1,162 @@
+import { ArrowRightIcon, PlusIcon } from 'lucide-react';
+
+import { Button } from '@abbes-ui/react/button';
+
+import { Demo } from '@/components/custom/Demo';
+
+export const usageCode = `import { Button } from '@abbes-ui/react/button';
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button variant="fill">Save</Button>
+      <Button variant="outline">Cancel</Button>
+    </div>
+  );
+}`;
+
+export const variantsCode = `<Button variant="fill">Fill</Button>
+<Button variant="elevated">Elevated</Button>
+<Button variant="tonal">Tonal</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="text">Text</Button>`;
+
+export const sizesCode = `<Button size="small">Small</Button>
+<Button size="medium">Medium</Button>
+<Button size="large">Large</Button>`;
+
+export const shapesCode = `<Button shape="square">Square</Button>
+<Button shape="round">Round</Button>
+<Button shape="circle">Circle</Button>`;
+
+export const colorsCode = `<Button color="primary">Primary</Button>
+<Button color="secondary">Secondary</Button>
+<Button color="tertiary">Tertiary</Button>
+<Button color="success">Success</Button>
+<Button color="info">Info</Button>
+<Button color="warn">Warn</Button>
+<Button color="danger">Danger</Button>`;
+
+export const slotsCode = `<Button slots={{ leftIcon: <PlusIcon className="size-4" /> }}>New</Button>
+<Button variant="outline" slots={{ rightIcon: <ArrowRightIcon className="size-4" /> }}>
+  Next
+</Button>`;
+
+export const statesCode = `<Button>Default</Button>
+<Button disabled>Disabled</Button>
+<Button variant="outline" disabled>
+  Disabled
+</Button>`;
+
+## Installation
+
+Components and design tokens ship separately, so both packages are required:
+
+```bash
+pnpm add @abbes-ui/react @abbes-ui/token
+```
+
+## Usage
+
+Size, color, shape and variant are typed props, and every value maps to a design token:
+
+<Demo code={usageCode}>
+  <div className="flex items-center gap-3">
+    <Button variant="fill">Save</Button>
+    <Button variant="outline">Cancel</Button>
+  </div>
+</Demo>
+
+## Variants
+
+`variant` sets the emphasis level, from the loudest fill to the quietest text button:
+
+<Demo code={variantsCode}>
+  <div className="flex flex-wrap items-center gap-3">
+    <Button variant="fill">Fill</Button>
+    <Button variant="elevated">Elevated</Button>
+    <Button variant="tonal">Tonal</Button>
+    <Button variant="outline">Outline</Button>
+    <Button variant="text">Text</Button>
+  </div>
+</Demo>
+
+## Sizes
+
+`size` adjusts the font size together with the padding so every size stays on the spacing scale:
+
+<Demo code={sizesCode}>
+  <div className="flex items-center gap-3">
+    <Button size="small">Small</Button>
+    <Button size="medium">Medium</Button>
+    <Button size="large">Large</Button>
+  </div>
+</Demo>
+
+## Shapes
+
+`shape` only changes the corner radius, and `circle` also locks the button to a square box:
+
+<Demo code={shapesCode}>
+  <div className="flex items-center gap-3">
+    <Button shape="square">Square</Button>
+    <Button shape="round">Round</Button>
+    <Button shape="circle">Circle</Button>
+  </div>
+</Demo>
+
+## Colors
+
+`color` maps to a semantic color role, so retheming never touches the component:
+
+<Demo code={colorsCode}>
+  <div className="flex flex-wrap items-center gap-3">
+    <Button color="primary">Primary</Button>
+    <Button color="secondary">Secondary</Button>
+    <Button color="tertiary">Tertiary</Button>
+    <Button color="success">Success</Button>
+    <Button color="info">Info</Button>
+    <Button color="warn">Warn</Button>
+    <Button color="danger">Danger</Button>
+  </div>
+</Demo>
+
+## Icon slots
+
+`slots` accepts `leftIcon` and `rightIcon`, either as a node or as a function that receives the slot props:
+
+<Demo code={slotsCode}>
+  <div className="flex items-center gap-3">
+    <Button slots={{ leftIcon: <PlusIcon className="size-4" /> }}>New</Button>
+    <Button variant="outline" slots={{ rightIcon: <ArrowRightIcon className="size-4" /> }}>
+      Next
+    </Button>
+  </div>
+</Demo>
+
+## States
+
+Every native `button` attribute is forwarded, and `disabled` blocks both focus and clicks:
+
+<Demo code={statesCode}>
+  <div className="flex items-center gap-3">
+    <Button>Default</Button>
+    <Button disabled>Disabled</Button>
+    <Button variant="outline" disabled>
+      Disabled
+    </Button>
+  </div>
+</Demo>
+
+## Props
+
+| Prop        | Type                                                                             | Default    | Description                                             |
+| ----------- | -------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------- |
+| `variant`   | `'fill' \| 'elevated' \| 'tonal' \| 'outline' \| 'text'`                         | `'fill'`   | Emphasis level.                                         |
+| `size`      | `'small' \| 'medium' \| 'large'`                                                 | `'medium'` | Font size and padding.                                  |
+| `shape`     | `'square' \| 'round' \| 'circle'`                                                | `'square'` | Corner shape.                                           |
+| `color`     | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'info' \| 'warn' \| 'danger'` | `'primary'` | Semantic color role.                          |
+| `cusColor`  | `string`                                                                         | -          | Overrides the token read by a single button.            |
+| `slots`     | `{ leftIcon?: Slot; rightIcon?: Slot }`                                          | -          | Icon slots, a node or `(props) => ReactNode`.            |
+| `disabled`  | `boolean`                                                                        | `false`    | Disables interaction.                                    |
+| `className` | `string`                                                                         | -          | Extra class name on the root element.                   |

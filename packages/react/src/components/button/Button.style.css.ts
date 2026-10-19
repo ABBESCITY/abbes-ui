@@ -27,6 +27,9 @@ export const ButtonContainer = recipe({
   base: [
     flex({ justify: 'center', align: 'center', gap: '8px', inline: true }),
     {
+      vars: {
+        [CompTokenVars.layer.backgroundColor]: CompTokenVars.content.textColor,
+      },
       position: 'relative',
       cursor: 'pointer',
       font: 'inherit',
@@ -111,9 +114,6 @@ export const ButtonContainer = recipe({
       },
     },
     variant: {
-      vars: {
-        [CompTokenVars.layer.backgroundColor]: CompTokenVars.content.textColor,
-      },
       fill: {
         vars: {
           [CompTokenVars.content.textColor]: ColorTokenVars.onBase,

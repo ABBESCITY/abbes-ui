@@ -2,3 +2,6 @@ packages:
   - "docs"
   - "playground"
   - "packages/*"
+overrides:
+  '@abbes-public/code-infra': link:../../../Library/pnpm/global/5/node_modules/@abbes-public/code-infra
+  "typescript": "npm:@typescript/typescript6@^6.0.0"

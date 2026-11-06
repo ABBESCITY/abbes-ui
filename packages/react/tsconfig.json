@@ -19,18 +19,13 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "jsx": "react-jsx",
-    "declaration": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": true,
-    "outDir": "dist",
-    "rootDir": "src",
     "noEmitOnError": true,
   },
   "include": [
     "src"
   ],
   "exclude": [
-    "dist",
+    "build",
     "node_modules"
   ]
 }

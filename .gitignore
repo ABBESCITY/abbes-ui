@@ -9,6 +9,7 @@ lerna-debug.log*
 
 # Cache
 dist
+build
 node_modules
 *.tsbuildinfo
 

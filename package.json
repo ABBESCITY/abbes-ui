@@ -7,9 +7,21 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "playground": "pnpm --filter playground dev",
     "docs:dev": "pnpm --filter docs dev",
-    "token:dev": "pnpm --filter @abbes-ui/token dev"
+    "token:dev": "pnpm --filter @abbes-ui/token dev",
+    "react:build": "pnpm --filter @abbes-ui/react build"
   },
   "author": "GWR",
   "license": "ISC",
-  "packageManager": "pnpm@10.33.4"
+  "packageManager": "pnpm@10.33.4",
+  "dependencies": {
+    "@abbes-public/code-infra": "link:../../../Library/pnpm/global/5/node_modules/@abbes-public/code-infra"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-json": "6.1.0",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-terser": "1.0.2",
+    "rollup": "4.67.5",
+    "rollup-plugin-esbuild": "6.2.1"
+  }
 }

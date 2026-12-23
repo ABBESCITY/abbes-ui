@@ -2,17 +2,15 @@
   "compilerOptions": {
     "strict": true,
     "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "paths": {
-      "@abbes-ui/react": [
+      "@zidian-ui/react": [
         "./packages/react/src"
       ],
-      "@abbes-ui/token": [
+      "@zidian-ui/token": [
         "./packages/token/src"
       ]
     },

@@ -12,7 +12,7 @@ type SiteLogoProps = LogoProps & {
   showName?: boolean;
 };
 
-export function SiteLogo({ className, name = 'Abbes UI', showName = true }: SiteLogoProps) {
+export function SiteLogo({ className, name = 'Zidian UI', showName = true }: SiteLogoProps) {
   return (
     <div className={cn('flex items-center gap-2', className)}>
       <Image src={Logo} alt="logo" className="h-9 w-9" />

@@ -6,7 +6,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
-  transpilePackages: ['@abbes-ui/react', '@abbes-ui/token'],
+  transpilePackages: ['@zidian-ui/react', '@zidian-ui/token'],
 };
 
 const withVanillaExtract = createVanillaExtractPlugin({

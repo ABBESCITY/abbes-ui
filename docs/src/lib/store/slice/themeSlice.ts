@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { darkThemeToken } from '@/styles/theme';
 
-import type { ThemeTokenValue, TypographyScheme, TypographyStruct, TypographyType } from '@abbes-ui/token';
+import type { ThemeTokenValue, TypographyScheme, TypographyStruct, TypographyType } from '@zidian-ui/token';
 
 const initialState: {
   mode: 'dark' | 'light' | 'system';

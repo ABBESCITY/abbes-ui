@@ -27,7 +27,7 @@
       "@/*": [
         "./src/*"
       ],
-      "@abbes-ui/react": [
+      "@zidian-ui/react": [
         "../packages/react/src"
       ]
     },

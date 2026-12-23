@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router';
-import { ThemeProvider } from '@abbes-ui/react';
+import { ThemeProvider } from '@zidian-ui/react';
 
 import PreviewPage from './pages/PreviewPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -7,7 +7,7 @@ import { PlaygroundLayout } from './components/layouts/PlaygroundLayout';
 
 import { darkToken } from './styles/token';
 
-import type { ThemeTokenValue } from '@abbes-ui/react';
+import type { ThemeTokenValue } from '@zidian-ui/react';
 
 const navItems = [
   { label: 'Preview', to: '/' },

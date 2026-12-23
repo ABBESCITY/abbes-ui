@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: 'Abbes UI',
-  shortName: 'Abbes',
+  name: 'Zidian UI',
+  shortName: 'Zidian',
   description: 'A token-driven React component library with theming, utilities and composable primitives.',
-  url: 'https://abbes-ui.dev',
-  repo: 'https://github.com/abbes-ui/abbes-ui',
+  url: 'https://zidian-ui.dev',
+  repo: 'https://github.com/zidian-ui/zidian-ui',
 } as const;

@@ -8,8 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
-    "@abbes-ui/react": "workspace: *",
-    "@abbes-ui/token": "workspace:*",
+    "@zidian-ui/react": "workspace: *",
+    "@zidian-ui/token": "workspace:*",
     "@base-ui/react": "1.7.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",

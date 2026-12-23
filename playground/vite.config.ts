@@ -15,7 +15,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': new URL('./src', import.meta.url).pathname,
-      '@abbes-ui/react': new URL('../packages/react/src', import.meta.url).pathname,
+      '@zidian-ui/react': new URL('../packages/react/src', import.meta.url).pathname,
     },
   },
 });

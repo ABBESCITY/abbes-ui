@@ -33,7 +33,7 @@ const navIcons: Record<NavIcon, LucideIcon> = {
 const valueIcons = [PaletteIcon, SparklesIcon, RulerIcon, BlocksIcon] as const;
 const valueKeys = ['theming', 'composable', 'typed', 'accessible'] as const;
 
-const installCommand = 'pnpm add @abbes-ui/react';
+const installCommand = 'pnpm add @zidian-ui/react';
 
 const quickStartHref = '/components/quick-start';
 

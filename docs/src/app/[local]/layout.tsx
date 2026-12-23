@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLocale, getMessages } from 'next-intl/server';
 
 import { ThemeProvider } from '@teispace/next-themes';
-import { ThemeProvider as AbbesThemeProvider } from '@abbes-ui/react';
+import { ThemeProvider as AbbesThemeProvider } from '@zidian-ui/react';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 
 import StoreProvider from '@/components/function/StorProvider';

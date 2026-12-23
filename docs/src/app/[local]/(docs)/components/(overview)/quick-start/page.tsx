@@ -8,18 +8,18 @@ import { Link } from '@/lib/i18n/navigation';
 const steps = [
   {
     key: 'install',
-    code: 'pnpm add @abbes-ui/react @abbes-ui/token',
+    code: 'pnpm add @zidian-ui/react @zidian-ui/token',
   },
   {
     key: 'stylesheet',
     file: 'app/layout.tsx',
-    code: "import '@abbes-ui/token/css';",
+    code: "import '@zidian-ui/token/css';",
   },
   {
     key: 'provider',
     file: 'app/layout.tsx',
-    code: `import { ThemeProvider } from '@abbes-ui/react';
-import { Token } from '@abbes-ui/token';
+    code: `import { ThemeProvider } from '@zidian-ui/react';
+import { Token } from '@zidian-ui/token';
 
 const token = {
   ...Token,
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   {
     key: 'render',
     file: 'app/page.tsx',
-    code: `import { Button } from '@abbes-ui/react/button';
+    code: `import { Button } from '@zidian-ui/react/button';
 
 export function Example() {
   return (

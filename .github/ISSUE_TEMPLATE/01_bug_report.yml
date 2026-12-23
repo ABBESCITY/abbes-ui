@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Which version of Abbes UI are you using?
+      description: Which version of Zidian UI are you using?
       placeholder: e.g. 0.1.0
     validations:
       required: true

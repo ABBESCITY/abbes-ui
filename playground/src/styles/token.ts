@@ -1,4 +1,4 @@
-import type { ThemeTokenValue } from '@abbes-ui/react';
+import type { ThemeTokenValue } from '@zidian-ui/react';
 
 export const darkToken: ThemeTokenValue = {
   color: {

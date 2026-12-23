@@ -1,6 +1,6 @@
-import type { BaseColorScheme } from '@abbes-ui/react';
+import type { BaseColorScheme } from '@zidian-ui/react';
 
-declare module '@abbes-ui/react' {
+declare module '@zidian-ui/react' {
   interface ColorTokenSchemaExtensions<T> {
     brand: BaseColorScheme<T>;
   }

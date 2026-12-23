@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": {
-      "home": "Abbes UI",
+      "home": "Zidian UI",
       "nav": "Documentation",
       "search": "Search documentation",
       "theme": "Theme",
@@ -13,7 +13,7 @@
     },
     "search": {
       "title": "Search documentation",
-      "description": "Search the Abbes UI documentation by page title or description.",
+      "description": "Search the Zidian UI documentation by page title or description.",
       "placeholder": "Search documentation...",
       "empty": "No results found for \"{query}\".",
       "indexed": "{count, plural, one {# page indexed} other {# pages indexed}}",
@@ -97,7 +97,7 @@
         "tag": {
           "badge": "React",
           "title": "Tag",
-          "description": "Compact labels for status, metadata and categories. Tags read their colors from the Abbes UI theme tokens.",
+          "description": "Compact labels for status, metadata and categories. Tags read their colors from the Zidian UI theme tokens.",
           "browse": "Browse variants",
           "cards": {
             "status": {

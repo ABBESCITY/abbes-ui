@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": {
-      "home": "Abbes UI",
+      "home": "Zidian UI",
       "nav": "文档",
       "search": "搜索文档",
       "theme": "主题",
@@ -13,7 +13,7 @@
     },
     "search": {
       "title": "搜索文档",
-      "description": "按页面标题或描述搜索 Abbes UI 文档。",
+      "description": "按页面标题或描述搜索 Zidian UI 文档。",
       "placeholder": "搜索文档...",
       "empty": "未找到与“{query}”相关的结果。",
       "indexed": "已收录 {count} 个页面",
@@ -97,7 +97,7 @@
         "tag": {
           "badge": "React",
           "title": "标签",
-          "description": "用于状态、元数据与分类的紧凑标签。标签的颜色来自 Abbes UI 主题令牌。",
+          "description": "用于状态、元数据与分类的紧凑标签。标签的颜色来自 Zidian UI 主题令牌。",
           "browse": "浏览变体",
           "cards": {
             "status": {

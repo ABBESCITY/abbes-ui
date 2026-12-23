@@ -21,7 +21,7 @@ export function PlaygroundLayout({ children, navItems }: PlaygroundLayoutProps) 
     <main className="shell">
       <aside className="sidebar" aria-label="Component navigation">
         <Link className="brand" to="/">
-          <img className="brand-logo" src={logo} alt="Abbes UI" />
+          <img className="brand-logo" src={logo} alt="Zidian UI" />
           <h3 className="brand-title">PLAYGROUND</h3>
         </Link>
         <nav className="nav">

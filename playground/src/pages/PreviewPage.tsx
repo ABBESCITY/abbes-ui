@@ -1,6 +1,6 @@
-import { Button } from '@abbes-ui/react';
+import { Button } from '@zidian-ui/react';
 
-import type { ButtonProps } from '@abbes-ui/react';
+import type { ButtonProps } from '@zidian-ui/react';
 
 import { PreviewLayout } from '@/components/layouts/page/PreviewLayout';
 

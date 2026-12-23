@@ -15,4 +15,4 @@ declare module '*.css' {
   export default content;
 }
 
-declare module '@abbes-ui/token/css/components/button' {}
+declare module '@zidian-ui/token/css/components/button' {}

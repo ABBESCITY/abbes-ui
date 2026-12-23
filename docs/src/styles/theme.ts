@@ -1,4 +1,4 @@
-import type { ThemeTokenValue } from '@abbes-ui/token';
+import type { ThemeTokenValue } from '@zidian-ui/token';
 
 const shared = {
   typography: {

@@ -1,10 +1,10 @@
 import { ArrowRightIcon, PlusIcon } from 'lucide-react';
 
-import { Button } from '@abbes-ui/react/button';
+import { Button } from '@zidian-ui/react/button';
 
 import { Demo } from '@/components/custom/Demo';
 
-export const usageCode = `import { Button } from '@abbes-ui/react/button';
+export const usageCode = `import { Button } from '@zidian-ui/react/button';
 
 export function Example() {
   return (
@@ -53,7 +53,7 @@ export const statesCode = `<Button>Default</Button>
 Components and design tokens ship separately, so both packages are required:
 
 ```bash
-pnpm add @abbes-ui/react @abbes-ui/token
+pnpm add @zidian-ui/react @zidian-ui/token
 ```
 
 ## Usage
@@ -150,13 +150,13 @@ Every native `button` attribute is forwarded, and `disabled` blocks both focus a
 
 ## Props
 
-| Prop        | Type                                                                             | Default    | Description                                             |
-| ----------- | -------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------- |
-| `variant`   | `'fill' \| 'elevated' \| 'tonal' \| 'outline' \| 'text'`                         | `'fill'`   | Emphasis level.                                         |
-| `size`      | `'small' \| 'medium' \| 'large'`                                                 | `'medium'` | Font size and padding.                                  |
-| `shape`     | `'square' \| 'round' \| 'circle'`                                                | `'square'` | Corner shape.                                           |
+| Prop        | Type                                                                                  | Default     | Description                                   |
+| ----------- | ------------------------------------------------------------------------------------- | ----------- | --------------------------------------------- |
+| `variant`   | `'fill' \| 'elevated' \| 'tonal' \| 'outline' \| 'text'`                              | `'fill'`    | Emphasis level.                               |
+| `size`      | `'small' \| 'medium' \| 'large'`                                                      | `'medium'`  | Font size and padding.                        |
+| `shape`     | `'square' \| 'round' \| 'circle'`                                                     | `'square'`  | Corner shape.                                 |
 | `color`     | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'info' \| 'warn' \| 'danger'` | `'primary'` | Semantic color role.                          |
-| `cusColor`  | `string`                                                                         | -          | Overrides the token read by a single button.            |
-| `slots`     | `{ leftIcon?: Slot; rightIcon?: Slot }`                                          | -          | Icon slots, a node or `(props) => ReactNode`.            |
-| `disabled`  | `boolean`                                                                        | `false`    | Disables interaction.                                    |
-| `className` | `string`                                                                         | -          | Extra class name on the root element.                   |
+| `cusColor`  | `string`                                                                              | -           | Overrides the token read by a single button.  |
+| `slots`     | `{ leftIcon?: Slot; rightIcon?: Slot }`                                               | -           | Icon slots, a node or `(props) => ReactNode`. |
+| `disabled`  | `boolean`                                                                             | `false`     | Disables interaction.                         |
+| `className` | `string`                                                                              | -           | Extra class name on the root element.         |

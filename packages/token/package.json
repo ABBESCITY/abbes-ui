@@ -1,0 +1,22 @@
+{
+  "name": "@zidian-ui/token",
+  "version": "0.0.0",
+  "description": "Design tokens for zidian-ui",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "zidian-ui",
+    "design-tokens",
+    "token"
+  ],
+  "author": "GWR",
+  "license": "ISC"
+}

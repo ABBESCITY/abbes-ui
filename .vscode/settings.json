@@ -21,5 +21,8 @@
     "typescript",
     "typescriptreact",
     "javascript.esm"
+  ],
+  "cSpell.words": [
+    "typescale"
   ]
 }

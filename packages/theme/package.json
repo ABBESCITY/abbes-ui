@@ -1,0 +1,24 @@
+{
+  "name": "@zidian-ui/theme",
+  "version": "0.0.0",
+  "description": "Theme system and presets for zidian-ui",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@zidian-ui/token": "workspace:*"
+  },
+  "keywords": [
+    "zidian-ui",
+    "theme"
+  ],
+  "author": "GWR",
+  "license": "ISC"
+}

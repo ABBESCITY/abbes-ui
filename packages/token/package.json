@@ -4,13 +4,35 @@
   "description": "Design tokens for zidian-ui",
   "type": "module",
   "sideEffects": false,
+  "files": [
+    "dist",
+    "generated/intellisense.css"
+  ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler.d.ts",
+      "import": "./dist/compiler.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./stylelint": {
+      "types": "./dist/stylelint.d.ts",
+      "import": "./dist/stylelint.js"
+    },
+    "./intellisense.css": "./generated/intellisense.css"
   },
   "scripts": {
+    "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "gen:intellisense": "node script/intellisense.ts",
+    "build": "tsup",
+    "test": "vitest run"
   },
   "keywords": [
     "zidian-ui",
@@ -18,5 +40,16 @@
     "token"
   ],
   "author": "GWR",
-  "license": "ISC"
+  "license": "ISC",
+  "peerDependencies": {
+    "stylelint": "^18.3.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "stylelint": "^18.3.0"
+  }
 }

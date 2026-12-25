@@ -24,5 +24,35 @@
   ],
   "cSpell.words": [
     "typescale"
+  ],
+  "css.validate": false,
+  "scss.validate": false,
+  "stylelint.validate": [
+    "css",
+    "scss"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.stylelint": "explicit"
+  },
+  "cssVariables.lookupFiles": [
+    "**/*.css",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.less",
+    "packages/token/generated/intellisense.css"
+  ],
+  "cssVariables.blacklistFolders": [
+    "**/.cache",
+    "**/.DS_Store",
+    "**/.git",
+    "**/.hg",
+    "**/.next",
+    "**/.svn",
+    "**/bower_components",
+    "**/CVS",
+    "**/dist",
+    "**/node_modules",
+    "**/tests",
+    "**/tmp"
   ]
 }

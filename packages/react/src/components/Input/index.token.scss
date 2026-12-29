@@ -1,0 +1,148 @@
+.zui-input {
+  /* 语义强调色槽位（默认 primary，可通过 data-color 切换） */
+  --_input-accent-color: var(--md-sys-color-primary);
+
+  /* 几何与排版（默认 md，遵循 M3 Text Field 规范，支持 --ui-input-* 外部覆写） */
+  --_input-height: var(--ui-input-height, var(--md-sys-measurement-space600));
+  --_input-min-width: var(--ui-input-min-width, 210px);
+  --_input-padding-inline-start: var(--ui-input-padding-inline-start, var(--md-sys-measurement-space200));
+  --_input-padding-inline-end: var(--ui-input-padding-inline-end, var(--md-sys-measurement-space200));
+  --_input-padding-inline-icon: var(--ui-input-padding-inline-icon, var(--md-sys-measurement-space150));
+  --_input-gap: var(--ui-input-gap, var(--md-sys-measurement-space150));
+  --_input-icon-size: var(--ui-input-icon-size, 20px);
+  --_input-radius: var(--ui-input-radius, var(--md-sys-shape-corner-extra-small));
+  --_input-font-family: var(--ui-input-font-family, var(--md-sys-typescale-font-plain));
+  --_input-font-size: var(--ui-input-font-size, var(--md-sys-typescale-body-large-size));
+  --_input-line-height: var(--ui-input-line-height, var(--md-sys-typescale-body-large-line-height));
+  --_input-font-weight: var(--ui-input-font-weight, var(--md-sys-typescale-body-large-weight));
+  --_input-letter-spacing: var(--ui-input-letter-spacing, var(--md-sys-typescale-body-large-tracking));
+
+  /* 动效与状态层 */
+  --_input-transition-duration: var(--ui-input-transition-duration, var(--md-sys-motion-duration-short2));
+  --_input-transition-easing: var(--ui-input-transition-easing, var(--md-sys-motion-easing-standard));
+  --_input-hover-state-opacity: var(--md-sys-state-hover-state-layer-opacity);
+
+  /* 文本与图标基础色 */
+  --_input-fg: var(--ui-input-fg, var(--md-sys-color-on-surface));
+  --_input-placeholder-color: var(--ui-input-placeholder-color, var(--md-sys-color-on-surface-variant));
+  --_input-icon-color: var(--ui-input-icon-color, var(--md-sys-color-on-surface-variant));
+  --_input-trailing-icon-color: var(--ui-input-trailing-icon-color, var(--_input-icon-color));
+  --_input-caret-color: var(--ui-input-caret-color, var(--_input-accent-color));
+  --_input-state-layer-color: var(--md-sys-color-on-surface);
+
+  /* 禁用态基础 token */
+  --_input-disabled-container-opacity: var(--md-sys-state-disabled-container-opacity);
+  --_input-disabled-content-opacity: var(--md-sys-state-disabled-content-opacity);
+
+  /* 默认变体（outlined）视觉变量 */
+  --_input-bg: var(--ui-input-bg, transparent);
+  --_input-border-color: var(--ui-input-border-color, var(--md-sys-color-outline));
+  --_input-hover-border-color: var(--ui-input-hover-border-color, var(--md-sys-color-on-surface));
+  --_input-focus-border-color: var(--ui-input-focus-border-color, var(--_input-accent-color));
+  --_input-indicator-color: var(--ui-input-indicator-color, var(--md-sys-color-on-surface-variant));
+  --_input-hover-indicator-color: var(--ui-input-hover-indicator-color, var(--md-sys-color-on-surface));
+  --_input-focus-indicator-color: var(--ui-input-focus-indicator-color, var(--_input-accent-color));
+
+  /* 尺寸映射 */
+  &[data-size='sm'] {
+    --_input-height: var(--ui-input-height, var(--md-sys-measurement-space500));
+    --_input-padding-inline-start: var(--ui-input-padding-inline-start, var(--md-sys-measurement-space150));
+    --_input-padding-inline-end: var(--ui-input-padding-inline-end, var(--md-sys-measurement-space150));
+    --_input-padding-inline-icon: var(--ui-input-padding-inline-icon, var(--md-sys-measurement-space100));
+    --_input-gap: var(--ui-input-gap, var(--md-sys-measurement-space100));
+    --_input-icon-size: var(--ui-input-icon-size, 18px);
+    --_input-font-size: var(--ui-input-font-size, var(--md-sys-typescale-body-medium-size));
+    --_input-line-height: var(--ui-input-line-height, var(--md-sys-typescale-body-medium-line-height));
+    --_input-font-weight: var(--ui-input-font-weight, var(--md-sys-typescale-body-medium-weight));
+    --_input-letter-spacing: var(--ui-input-letter-spacing, var(--md-sys-typescale-body-medium-tracking));
+  }
+
+  &[data-size='lg'] {
+    --_input-height: var(--ui-input-height, var(--md-sys-measurement-space700));
+    --_input-icon-size: var(--ui-input-icon-size, var(--md-sys-measurement-space300));
+  }
+
+  /* 前后图标存在时按 M3 规范收紧对应侧内边距 */
+  &[data-has-leading] {
+    --_input-padding-inline-start: var(--_input-padding-inline-icon);
+  }
+
+  &[data-has-trailing] {
+    --_input-padding-inline-end: var(--_input-padding-inline-icon);
+  }
+
+  /* 颜色映射（对应 @zidian-ui/token colorContract 语义色） */
+  &[data-color='primary'] {
+    --_input-accent-color: var(--md-sys-color-primary);
+  }
+
+  &[data-color='secondary'] {
+    --_input-accent-color: var(--md-sys-color-secondary);
+  }
+
+  &[data-color='tertiary'] {
+    --_input-accent-color: var(--md-sys-color-tertiary);
+  }
+
+  &[data-color='error'] {
+    --_input-accent-color: var(--md-sys-color-error);
+  }
+
+  &[data-color='success'] {
+    --_input-accent-color: var(--md-sys-color-success);
+  }
+
+  &[data-color='warning'] {
+    --_input-accent-color: var(--md-sys-color-warning);
+  }
+
+  &[data-color='info'] {
+    --_input-accent-color: var(--md-sys-color-info);
+  }
+
+  /* 变体映射（M3 Outlined / Filled Text Field） */
+  &[data-variant='filled'] {
+    --_input-bg: var(--ui-input-bg, var(--md-sys-color-surface-container-highest));
+    --_input-border-color: transparent;
+  }
+
+  /* 错误态 token 覆写 */
+  &[data-invalid] {
+    --_input-accent-color: var(--md-sys-color-error);
+    --_input-border-color: var(--md-sys-color-error);
+    --_input-hover-border-color: var(--md-sys-color-error);
+    --_input-focus-border-color: var(--md-sys-color-error);
+    --_input-indicator-color: var(--md-sys-color-error);
+    --_input-hover-indicator-color: var(--md-sys-color-error);
+    --_input-focus-indicator-color: var(--md-sys-color-error);
+    --_input-trailing-icon-color: var(--md-sys-color-error);
+  }
+
+  /* 禁用态 token 覆写 */
+  &[data-disabled] {
+    --_input-fg: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) calc(var(--_input-disabled-content-opacity) * 100%),
+      transparent
+    );
+    --_input-placeholder-color: var(--_input-fg);
+    --_input-icon-color: var(--_input-fg);
+    --_input-trailing-icon-color: var(--_input-fg);
+    --_input-border-color: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) calc(var(--_input-disabled-container-opacity) * 100%),
+      transparent
+    );
+    --_input-hover-border-color: var(--_input-border-color);
+    --_input-indicator-color: var(--_input-fg);
+    --_input-hover-indicator-color: var(--_input-fg);
+
+    &[data-variant='filled'] {
+      --_input-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) calc(var(--_input-disabled-container-opacity) * 35%),
+        transparent
+      );
+    }
+  }
+}

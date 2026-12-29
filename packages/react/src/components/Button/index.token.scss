@@ -1,0 +1,173 @@
+.zui-button {
+  /* 语义色角色槽位（默认 primary，可通过 data-color 切换） */
+  --_button-color: var(--md-sys-color-primary);
+  --_button-on-color: var(--md-sys-color-on-primary);
+  --_button-container-color: var(--md-sys-color-primary-container);
+  --_button-on-container-color: var(--md-sys-color-on-primary-container);
+
+  /* 几何与排版（支持 --ui-button-* 外部覆写） */
+  --_button-height: var(--ui-button-height, var(--md-sys-measurement-space500));
+  --_button-padding-inline: var(--ui-button-padding-inline, var(--md-sys-measurement-space300));
+  --_button-gap: var(--ui-button-gap, var(--md-sys-measurement-space100));
+  --_button-radius: var(--ui-button-radius, var(--md-sys-shape-corner-full));
+  --_button-font-family: var(--ui-button-font-family, var(--md-sys-typescale-font-plain));
+  --_button-font-size: var(--ui-button-font-size, var(--md-sys-typescale-label-large-size));
+  --_button-line-height: var(--ui-button-line-height, var(--md-sys-typescale-label-large-line-height));
+  --_button-font-weight: var(--ui-button-font-weight, var(--md-sys-typescale-label-large-weight));
+  --_button-letter-spacing: var(--ui-button-letter-spacing, var(--md-sys-typescale-label-large-tracking));
+
+  /* 动效与状态层 */
+  --_button-transition-duration: var(--ui-button-transition-duration, var(--md-sys-motion-duration-short2));
+  --_button-transition-easing: var(--ui-button-transition-easing, var(--md-sys-motion-easing-standard));
+  --_button-hover-state-opacity: var(--md-sys-state-hover-state-layer-opacity);
+  --_button-focus-state-opacity: var(--md-sys-state-focus-state-layer-opacity);
+  --_button-pressed-state-opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  --_button-focus-ring-color: var(--ui-button-focus-ring-color, var(--md-sys-color-secondary));
+
+  /* 禁用态基础 token */
+  --_button-disabled-container-color: var(--md-sys-color-on-surface);
+  --_button-disabled-container-opacity: var(--md-sys-state-disabled-container-opacity);
+  --_button-disabled-content-color: var(--md-sys-color-on-surface);
+  --_button-disabled-content-opacity: var(--md-sys-state-disabled-content-opacity);
+
+  /* 默认变体（filled）视觉变量 */
+  --_button-bg: var(--ui-button-bg, var(--_button-color));
+  --_button-fg: var(--ui-button-fg, var(--_button-on-color));
+  --_button-border-color: var(--ui-button-border-color, transparent);
+  --_button-border-width: var(--ui-button-border-width, 0px);
+  --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level0));
+  --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level1));
+  --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-on-color));
+
+  /* 颜色映射（对应 @zidian-ui/token colorContract 语义色） */
+  &[data-color='primary'] {
+    --_button-color: var(--md-sys-color-primary);
+    --_button-on-color: var(--md-sys-color-on-primary);
+    --_button-container-color: var(--md-sys-color-primary-container);
+    --_button-on-container-color: var(--md-sys-color-on-primary-container);
+  }
+
+  &[data-color='secondary'] {
+    --_button-color: var(--md-sys-color-secondary);
+    --_button-on-color: var(--md-sys-color-on-secondary);
+    --_button-container-color: var(--md-sys-color-secondary-container);
+    --_button-on-container-color: var(--md-sys-color-on-secondary-container);
+  }
+
+  &[data-color='tertiary'] {
+    --_button-color: var(--md-sys-color-tertiary);
+    --_button-on-color: var(--md-sys-color-on-tertiary);
+    --_button-container-color: var(--md-sys-color-tertiary-container);
+    --_button-on-container-color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  &[data-color='error'] {
+    --_button-color: var(--md-sys-color-error);
+    --_button-on-color: var(--md-sys-color-on-error);
+    --_button-container-color: var(--md-sys-color-error-container);
+    --_button-on-container-color: var(--md-sys-color-on-error-container);
+  }
+
+  &[data-color='success'] {
+    --_button-color: var(--md-sys-color-success);
+    --_button-on-color: var(--md-sys-color-on-success);
+    --_button-container-color: var(--md-sys-color-success-container);
+    --_button-on-container-color: var(--md-sys-color-on-success-container);
+  }
+
+  &[data-color='warning'] {
+    --_button-color: var(--md-sys-color-warning);
+    --_button-on-color: var(--md-sys-color-on-warning);
+    --_button-container-color: var(--md-sys-color-warning-container);
+    --_button-on-container-color: var(--md-sys-color-on-warning-container);
+  }
+
+  &[data-color='info'] {
+    --_button-color: var(--md-sys-color-info);
+    --_button-on-color: var(--md-sys-color-on-info);
+    --_button-container-color: var(--md-sys-color-info-container);
+    --_button-on-container-color: var(--md-sys-color-on-info-container);
+  }
+
+  /* 变体映射（M3 Button Variants） */
+  &[data-variant='filled'] {
+    --_button-bg: var(--ui-button-bg, var(--_button-color));
+    --_button-fg: var(--ui-button-fg, var(--_button-on-color));
+    --_button-border-color: var(--ui-button-border-color, transparent);
+    --_button-border-width: var(--ui-button-border-width, 0px);
+    --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level0));
+    --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level1));
+    --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-on-color));
+  }
+
+  &[data-variant='tonal'] {
+    --_button-bg: var(--ui-button-bg, var(--_button-container-color));
+    --_button-fg: var(--ui-button-fg, var(--_button-on-container-color));
+    --_button-border-color: var(--ui-button-border-color, transparent);
+    --_button-border-width: var(--ui-button-border-width, 0px);
+    --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level0));
+    --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level1));
+    --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-on-container-color));
+  }
+
+  &[data-variant='outlined'] {
+    --_button-bg: var(--ui-button-bg, transparent);
+    --_button-fg: var(--ui-button-fg, var(--_button-color));
+    --_button-border-color: var(--ui-button-border-color, var(--md-sys-color-outline));
+    --_button-border-width: var(--ui-button-border-width, 1px);
+    --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level0));
+    --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level0));
+    --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-color));
+  }
+
+  &[data-variant='text'] {
+    --_button-padding-inline: var(--ui-button-padding-inline, var(--md-sys-measurement-space150));
+    --_button-bg: var(--ui-button-bg, transparent);
+    --_button-fg: var(--ui-button-fg, var(--_button-color));
+    --_button-border-color: var(--ui-button-border-color, transparent);
+    --_button-border-width: var(--ui-button-border-width, 0px);
+    --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level0));
+    --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level0));
+    --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-color));
+  }
+
+  &[data-variant='elevated'] {
+    --_button-bg: var(--ui-button-bg, var(--md-sys-color-surface-container-low));
+    --_button-fg: var(--ui-button-fg, var(--_button-color));
+    --_button-border-color: var(--ui-button-border-color, transparent);
+    --_button-border-width: var(--ui-button-border-width, 0px);
+    --_button-shadow: var(--ui-button-shadow, var(--md-sys-elevation-level1));
+    --_button-hover-shadow: var(--ui-button-hover-shadow, var(--md-sys-elevation-level2));
+    --_button-state-layer-color: var(--ui-button-state-layer-color, var(--_button-color));
+  }
+
+  /* 禁用态 token 覆写 */
+  &:disabled,
+  &[data-disabled] {
+    --_button-shadow: var(--md-sys-elevation-level0);
+    --_button-hover-shadow: var(--md-sys-elevation-level0);
+    --_button-fg: color-mix(
+      in srgb,
+      var(--_button-disabled-content-color) calc(var(--_button-disabled-content-opacity) * 100%),
+      transparent
+    );
+    --_button-bg: color-mix(
+      in srgb,
+      var(--_button-disabled-container-color) calc(var(--_button-disabled-container-opacity) * 100%),
+      transparent
+    );
+
+    &[data-variant='outlined'] {
+      --_button-bg: transparent;
+      --_button-border-color: color-mix(
+        in srgb,
+        var(--_button-disabled-container-color) calc(var(--_button-disabled-container-opacity) * 100%),
+        transparent
+      );
+    }
+
+    &[data-variant='text'] {
+      --_button-bg: transparent;
+    }
+  }
+}

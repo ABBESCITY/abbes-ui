@@ -1,0 +1,125 @@
+.zui-checkbox {
+  /* 语义色角色槽位（默认 primary，可通过 data-color 切换） */
+  --_checkbox-color: var(--md-sys-color-primary);
+  --_checkbox-on-color: var(--md-sys-color-on-primary);
+
+  /* 几何尺寸（默认 md，遵循 M3 18dp Checkbox + 40dp 状态层规范） */
+  --_checkbox-size: var(--ui-checkbox-size, 18px);
+  --_checkbox-border-width: var(--ui-checkbox-border-width, var(--md-sys-measurement-space25));
+  --_checkbox-radius: var(--ui-checkbox-radius, var(--md-sys-measurement-space25));
+  --_checkbox-icon-size: var(--ui-checkbox-icon-size, 14px);
+  --_checkbox-state-layer-size: var(--ui-checkbox-state-layer-size, var(--md-sys-measurement-space500));
+
+  /* 动效与状态层 */
+  --_checkbox-transition-duration: var(--ui-checkbox-transition-duration, var(--md-sys-motion-duration-short2));
+  --_checkbox-transition-easing: var(--ui-checkbox-transition-easing, var(--md-sys-motion-easing-standard));
+  --_checkbox-hover-state-opacity: var(--md-sys-state-hover-state-layer-opacity);
+  --_checkbox-focus-state-opacity: var(--md-sys-state-focus-state-layer-opacity);
+  --_checkbox-pressed-state-opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  --_checkbox-focus-ring-color: var(--ui-checkbox-focus-ring-color, var(--md-sys-color-secondary));
+
+  /* 禁用态基础 token */
+  --_checkbox-disabled-content-opacity: var(--md-sys-state-disabled-content-opacity);
+
+  /* 默认未选中态视觉变量（M3 Unselected Checkbox） */
+  --_checkbox-bg: var(--ui-checkbox-bg, transparent);
+  --_checkbox-border-color: var(--ui-checkbox-border-color, var(--md-sys-color-on-surface-variant));
+  --_checkbox-hover-border-color: var(--ui-checkbox-hover-border-color, var(--md-sys-color-on-surface));
+  --_checkbox-icon-color: var(--ui-checkbox-icon-color, var(--_checkbox-on-color));
+  --_checkbox-state-layer-color: var(--ui-checkbox-state-layer-color, var(--md-sys-color-on-surface));
+
+  /* 尺寸映射 */
+  &[data-size='sm'] {
+    --_checkbox-size: var(--ui-checkbox-size, var(--md-sys-measurement-space200));
+    --_checkbox-icon-size: var(--ui-checkbox-icon-size, var(--md-sys-measurement-space150));
+    --_checkbox-state-layer-size: var(--ui-checkbox-state-layer-size, var(--md-sys-measurement-space400));
+  }
+
+  &[data-size='lg'] {
+    --_checkbox-size: var(--ui-checkbox-size, 22px);
+    --_checkbox-icon-size: var(--ui-checkbox-icon-size, var(--md-sys-measurement-space200));
+    --_checkbox-state-layer-size: var(--ui-checkbox-state-layer-size, 44px);
+  }
+
+  /* 颜色映射 */
+  &[data-color='primary'] {
+    --_checkbox-color: var(--md-sys-color-primary);
+    --_checkbox-on-color: var(--md-sys-color-on-primary);
+  }
+
+  &[data-color='secondary'] {
+    --_checkbox-color: var(--md-sys-color-secondary);
+    --_checkbox-on-color: var(--md-sys-color-on-secondary);
+  }
+
+  &[data-color='tertiary'] {
+    --_checkbox-color: var(--md-sys-color-tertiary);
+    --_checkbox-on-color: var(--md-sys-color-on-tertiary);
+  }
+
+  &[data-color='error'] {
+    --_checkbox-color: var(--md-sys-color-error);
+    --_checkbox-on-color: var(--md-sys-color-on-error);
+  }
+
+  &[data-color='success'] {
+    --_checkbox-color: var(--md-sys-color-success);
+    --_checkbox-on-color: var(--md-sys-color-on-success);
+  }
+
+  &[data-color='warning'] {
+    --_checkbox-color: var(--md-sys-color-warning);
+    --_checkbox-on-color: var(--md-sys-color-on-warning);
+  }
+
+  &[data-color='info'] {
+    --_checkbox-color: var(--md-sys-color-info);
+    --_checkbox-on-color: var(--md-sys-color-on-info);
+  }
+
+  /* 选中态 / 半选态 token 覆写 */
+  &[data-checked],
+  &[data-indeterminate] {
+    --_checkbox-bg: var(--ui-checkbox-checked-bg, var(--_checkbox-color));
+    --_checkbox-border-color: var(--ui-checkbox-checked-border-color, var(--_checkbox-color));
+    --_checkbox-hover-border-color: var(--ui-checkbox-checked-border-color, var(--_checkbox-color));
+    --_checkbox-icon-color: var(--ui-checkbox-checked-icon-color, var(--_checkbox-on-color));
+    --_checkbox-state-layer-color: var(--ui-checkbox-checked-state-layer-color, var(--_checkbox-color));
+  }
+
+  /* 错误态 token 覆写（M3 Error Checkbox） */
+  &[data-invalid] {
+    --_checkbox-border-color: var(--md-sys-color-error);
+    --_checkbox-hover-border-color: var(--md-sys-color-error);
+    --_checkbox-state-layer-color: var(--md-sys-color-error);
+
+    &[data-checked],
+    &[data-indeterminate] {
+      --_checkbox-bg: var(--md-sys-color-error);
+      --_checkbox-icon-color: var(--md-sys-color-on-error);
+    }
+  }
+
+  /* 禁用态 token 覆写（M3 Disabled Checkbox） */
+  &[data-disabled] {
+    --_checkbox-bg: transparent;
+    --_checkbox-border-color: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) calc(var(--_checkbox-disabled-content-opacity) * 100%),
+      transparent
+    );
+    --_checkbox-hover-border-color: var(--_checkbox-border-color);
+
+    &[data-checked],
+    &[data-indeterminate] {
+      --_checkbox-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) calc(var(--_checkbox-disabled-content-opacity) * 100%),
+        transparent
+      );
+      --_checkbox-border-color: transparent;
+      --_checkbox-hover-border-color: transparent;
+      --_checkbox-icon-color: var(--md-sys-color-surface);
+    }
+  }
+}

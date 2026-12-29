@@ -12,7 +12,14 @@
   "license": "ISC",
   "exports": {
     ".": "./src/index.ts",
-    "./button": "./src/components/button/index.ts"
+    "./button": "./src/components/Button/index.ts",
+    "./checkbox": "./src/components/Checkbox/index.ts",
+    "./input": "./src/components/Input/index.ts",
+    "./radio": "./src/components/Radio/index.ts",
+    "./select": "./src/components/Select/index.ts",
+    "./separator": "./src/components/Separator/index.ts",
+    "./switch": "./src/components/Switch/index.ts",
+    "./tag": "./src/components/Tag/index.ts"
   },
   "peerDependencies": {
     "react": "^17 || ^18 || ^19",

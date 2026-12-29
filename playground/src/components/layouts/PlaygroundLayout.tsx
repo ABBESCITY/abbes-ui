@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
 
 import logo from '@/assets/logo.png';
 
 import './PlaygroundLayout.scss';
+
+import type { ReactNode } from 'react';
 
 type NavItem = {
   label: string;
@@ -33,6 +34,7 @@ export function PlaygroundLayout({ children, navItems }: PlaygroundLayoutProps) 
             ) : (
               <NavLink
                 key={item.label}
+                end={item.to === '/'}
                 className={({ isActive }) => (isActive ? 'nav-item active' : 'nav-item')}
                 to={item.to}
               >

@@ -1,0 +1,140 @@
+.zui-input {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_input-gap);
+  box-sizing: border-box;
+  min-width: var(--_input-min-width);
+  height: var(--_input-height);
+  padding-inline: var(--_input-padding-inline-start) var(--_input-padding-inline-end);
+  background-color: var(--_input-bg);
+  color: var(--_input-fg);
+  font-family: var(--_input-font-family);
+  font-size: var(--_input-font-size);
+  line-height: var(--_input-line-height);
+  font-weight: var(--_input-font-weight);
+  letter-spacing: var(--_input-letter-spacing);
+  transition:
+    background-color var(--_input-transition-duration) var(--_input-transition-easing),
+    border-color var(--_input-transition-duration) var(--_input-transition-easing),
+    box-shadow var(--_input-transition-duration) var(--_input-transition-easing);
+
+  &[data-full-width] {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* M3 Outlined Text Field */
+  &[data-variant='outlined'] {
+    border: 1px solid var(--_input-border-color);
+    border-radius: var(--_input-radius);
+
+    &:hover:not([data-disabled], :focus-within) {
+      border-color: var(--_input-hover-border-color);
+    }
+
+    &:focus-within:not([data-disabled]) {
+      border-color: var(--_input-focus-border-color);
+      box-shadow: inset 0 0 0 1px var(--_input-focus-border-color);
+    }
+  }
+
+  /* M3 Filled Text Field */
+  &[data-variant='filled'] {
+    border-radius: var(--_input-radius) var(--_input-radius) 0 0;
+    overflow: hidden;
+
+    /* 状态层 */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--_input-state-layer-color);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--_input-transition-duration) var(--_input-transition-easing);
+    }
+
+    /* 底部 Active Indicator */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      height: 1px;
+      background-color: var(--_input-indicator-color);
+      pointer-events: none;
+      transition:
+        background-color var(--_input-transition-duration) var(--_input-transition-easing),
+        height var(--_input-transition-duration) var(--_input-transition-easing);
+    }
+
+    &:hover:not([data-disabled]) {
+      &::before {
+        opacity: var(--_input-hover-state-opacity);
+      }
+
+      &::after {
+        background-color: var(--_input-hover-indicator-color);
+      }
+    }
+
+    &:focus-within:not([data-disabled]) {
+      &::after {
+        height: 2px;
+        background-color: var(--_input-focus-indicator-color);
+      }
+    }
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  &__leading,
+  &__trailing {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--_input-icon-size);
+    height: var(--_input-icon-size);
+    color: var(--_input-icon-color);
+
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__trailing {
+    color: var(--_input-trailing-icon-color);
+  }
+
+  &__control {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: inherit;
+    caret-color: var(--_input-caret-color);
+    font: inherit;
+    letter-spacing: inherit;
+
+    &::placeholder {
+      color: var(--_input-placeholder-color);
+      opacity: 1;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}

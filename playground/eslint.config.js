@@ -17,7 +17,11 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
-      projectService: true,
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: ['vite.config.ts'],
+        },
+      },
     },
   },
 ]);

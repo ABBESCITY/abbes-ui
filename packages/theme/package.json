@@ -13,6 +13,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@material/material-color-utilities": "^0.4.0",
     "@zidian-ui/token": "workspace:*"
   },
   "keywords": [

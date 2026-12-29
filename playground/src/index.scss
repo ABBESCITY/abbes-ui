@@ -1,13 +1,13 @@
 :root {
-  --bg: #121318;
-  --panel: #ffffff;
-  --panel-subtle: #f8fafc;
-  --text: #E3E2E9;
-  --text-strong: #111827;
-  --muted: #94a3b8;
-  --border: #e2e8f0;
-  --accent: #B4C5FF;
-  --accent-soft: #eff6ff;
+  --bg: var(--md-sys-color-surface-container-low, #191d13);
+  --panel: var(--md-sys-color-surface, #11150b);
+  --panel-subtle: var(--md-sys-color-surface-container, #1d2117);
+  --text: var(--md-sys-color-on-surface, #e0e4d4);
+  --text-strong: var(--md-sys-color-on-surface, #e0e4d4);
+  --muted: var(--md-sys-color-on-surface-variant, #c2cab2);
+  --border: var(--md-sys-color-outline-variant, #424937);
+  --accent: var(--md-sys-color-primary, #97d945);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
 
   font:
     16px/1.5 Inter,
@@ -17,7 +17,6 @@
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
-  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -25,20 +24,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--ref-color-surface-container-low);
-    --panel: var(--ref-color-surface);
-    --panel-subtle: #1A2033;
-    --text: var(--ref-color-on-surface);
-    --text-strong: var(--ref-color-on-surface-variant);
-    --muted: #8F909A;
-    --border: var(--ref-color-outline-variant);
-    --accent: var(--ref-color-primary);
-    --accent-soft: rgb(180 197 255 / 12%);
-  }
 }
 
 * {

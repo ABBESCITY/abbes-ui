@@ -1,0 +1,115 @@
+.zui-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--_checkbox-size);
+  height: var(--_checkbox-size);
+  padding: 0;
+  border: var(--_checkbox-border-width) solid var(--_checkbox-border-color);
+  border-radius: var(--_checkbox-radius);
+  background-color: var(--_checkbox-bg);
+  color: var(--_checkbox-icon-color);
+  vertical-align: middle;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    background-color var(--_checkbox-transition-duration) var(--_checkbox-transition-easing),
+    border-color var(--_checkbox-transition-duration) var(--_checkbox-transition-easing),
+    color var(--_checkbox-transition-duration) var(--_checkbox-transition-easing);
+
+  /* M3 圆形 State Layer 光晕 */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--_checkbox-state-layer-size);
+    height: var(--_checkbox-state-layer-size);
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--_checkbox-state-layer-color);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition:
+      opacity var(--_checkbox-transition-duration) var(--_checkbox-transition-easing),
+      background-color var(--_checkbox-transition-duration) var(--_checkbox-transition-easing);
+  }
+
+  &:hover:not([data-disabled], [data-readonly]) {
+    border-color: var(--_checkbox-hover-border-color);
+
+    &::before {
+      opacity: var(--_checkbox-hover-state-opacity);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--_checkbox-focus-ring-color);
+    outline-offset: 2px;
+
+    &:not([data-disabled], [data-readonly])::before {
+      opacity: var(--_checkbox-focus-state-opacity);
+    }
+  }
+
+  &:active:not([data-disabled], [data-readonly])::before {
+    opacity: var(--_checkbox-pressed-state-opacity);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    pointer-events: none;
+
+    &::before {
+      opacity: 0;
+    }
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+
+  &__indicator {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_checkbox-icon-size);
+    height: var(--_checkbox-icon-size);
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity var(--_checkbox-transition-duration) var(--_checkbox-transition-easing),
+      transform var(--_checkbox-transition-duration) var(--_checkbox-transition-easing);
+
+    &[data-checked],
+    &[data-indeterminate] {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &__icon {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__indicator[data-checked]:not([data-indeterminate]) &__icon--checked {
+    display: inline-flex;
+  }
+
+  &__indicator[data-indeterminate] &__icon--indeterminate {
+    display: inline-flex;
+  }
+}

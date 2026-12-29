@@ -1,0 +1,274 @@
+.zui-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_select-gap);
+  box-sizing: border-box;
+  min-width: var(--_select-min-width);
+  height: var(--_select-height);
+  padding-inline: var(--_select-padding-inline-start) var(--_select-padding-inline-end);
+  background-color: var(--_select-bg);
+  color: var(--_select-fg);
+  font-family: var(--_select-font-family);
+  font-size: var(--_select-font-size);
+  line-height: var(--_select-line-height);
+  font-weight: var(--_select-font-weight);
+  letter-spacing: var(--_select-letter-spacing);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--_select-transition-duration) var(--_select-transition-easing),
+    border-color var(--_select-transition-duration) var(--_select-transition-easing),
+    box-shadow var(--_select-transition-duration) var(--_select-transition-easing);
+
+  &[data-full-width] {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* M3 Outlined Select Trigger */
+  &[data-variant='outlined'] {
+    border: 1px solid var(--_select-border-color);
+    border-radius: var(--_select-radius);
+
+    &:hover:not(:disabled, [data-disabled], :focus-visible, [data-popup-open]) {
+      border-color: var(--_select-hover-border-color);
+    }
+
+    &:focus-visible:not(:disabled, [data-disabled]),
+    &[data-popup-open]:not(:disabled, [data-disabled]) {
+      border-color: var(--_select-focus-border-color);
+      box-shadow: inset 0 0 0 1px var(--_select-focus-border-color);
+    }
+  }
+
+  /* M3 Filled Select Trigger */
+  &[data-variant='filled'] {
+    border: none;
+    border-radius: var(--_select-radius) var(--_select-radius) 0 0;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--_select-state-layer-color);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--_select-transition-duration) var(--_select-transition-easing);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      height: 1px;
+      background-color: var(--_select-indicator-color);
+      pointer-events: none;
+      transition:
+        background-color var(--_select-transition-duration) var(--_select-transition-easing),
+        height var(--_select-transition-duration) var(--_select-transition-easing);
+    }
+
+    &:hover:not(:disabled, [data-disabled]) {
+      &::before {
+        opacity: var(--_select-hover-state-opacity);
+      }
+
+      &::after {
+        background-color: var(--_select-hover-indicator-color);
+      }
+    }
+
+    &:focus-visible:not(:disabled, [data-disabled]),
+    &[data-popup-open]:not(:disabled, [data-disabled]) {
+      &::after {
+        height: 2px;
+        background-color: var(--_select-focus-indicator-color);
+      }
+    }
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+
+  &[data-readonly] {
+    cursor: default;
+  }
+
+  &__leading {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--_select-icon-size);
+    height: var(--_select-icon-size);
+    color: var(--_select-icon-color);
+
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__value {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[data-placeholder] {
+      color: var(--_select-placeholder-color);
+    }
+  }
+
+  &__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--_select-icon-size);
+    height: var(--_select-icon-size);
+    color: var(--_select-arrow-color);
+    transition: transform var(--_select-transition-duration) var(--_select-transition-easing);
+
+    > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &[data-popup-open] &__icon {
+    transform: rotate(180deg);
+  }
+}
+
+.zui-select-positioner {
+  z-index: 1000;
+  outline: none;
+}
+
+.zui-select-popup {
+  box-sizing: border-box;
+  /* stylelint-disable-next-line tokens/valid-contract-vars */
+  min-width: var(--anchor-width);
+  max-height: 280px;
+  padding-block: var(--_select-menu-padding-block);
+  border-radius: var(--_select-menu-radius);
+  background-color: var(--_select-menu-bg);
+  box-shadow: var(--_select-menu-shadow);
+  font-family: var(--_select-font-family);
+  overflow-y: auto;
+  outline: none;
+  transform-origin: top center;
+  transition:
+    opacity var(--_select-transition-duration) var(--_select-transition-easing),
+    transform var(--_select-transition-duration) var(--_select-transition-easing);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scaleY(0.92);
+  }
+}
+
+.zui-select-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.zui-select-group-label {
+  padding: var(--md-sys-measurement-space100) var(--_select-item-padding-inline) var(--md-sys-measurement-space50);
+  color: var(--_select-group-label-fg);
+  font-size: var(--_select-group-font-size);
+  line-height: var(--_select-group-line-height);
+  font-weight: var(--_select-group-font-weight);
+  letter-spacing: var(--_select-group-letter-spacing);
+  user-select: none;
+}
+
+.zui-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_select-item-gap);
+  box-sizing: border-box;
+  min-height: var(--_select-item-height);
+  padding-inline: var(--_select-item-padding-inline);
+  color: var(--_select-item-fg);
+  font-size: var(--_select-font-size);
+  line-height: var(--_select-line-height);
+  font-weight: var(--_select-font-weight);
+  letter-spacing: var(--_select-letter-spacing);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    background-color var(--_select-transition-duration) var(--_select-transition-easing),
+    color var(--_select-transition-duration) var(--_select-transition-easing);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--_select-item-state-layer-color);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--_select-transition-duration) var(--_select-transition-easing);
+  }
+
+  &[data-highlighted]:not([data-disabled])::before {
+    opacity: var(--_select-item-hover-opacity);
+  }
+
+  &[data-selected] {
+    background-color: var(--_select-item-selected-bg);
+    color: var(--_select-item-selected-fg);
+  }
+
+  &[data-disabled] {
+    color: color-mix(
+      in srgb,
+      var(--_select-item-fg) calc(var(--_select-item-disabled-opacity) * 100%),
+      transparent
+    );
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.zui-select-item-text {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zui-select-item-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+
+  > svg {
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,172 @@
+.zui-switch {
+  /* 语义色角色槽位（默认 primary，可通过 data-color 切换） */
+  --_switch-color: var(--md-sys-color-primary);
+  --_switch-on-color: var(--md-sys-color-on-primary);
+  --_switch-container-color: var(--md-sys-color-primary-container);
+  --_switch-on-container-color: var(--md-sys-color-on-primary-container);
+
+  /* 几何尺寸（默认 md，遵循 M3 52x32 Switch 规范，支持 --ui-switch-* 外部覆写） */
+  --_switch-track-width: var(--ui-switch-track-width, 52px);
+  --_switch-track-height: var(--ui-switch-track-height, var(--md-sys-measurement-space400));
+  --_switch-track-border-width: var(--ui-switch-track-border-width, var(--md-sys-measurement-space25));
+  --_switch-track-radius: var(--ui-switch-track-radius, var(--md-sys-shape-corner-full));
+  --_switch-thumb-size-unchecked: var(--ui-switch-thumb-size-unchecked, var(--md-sys-measurement-space200));
+  --_switch-thumb-size-unchecked-icon: var(--ui-switch-thumb-size-unchecked-icon, var(--md-sys-measurement-space300));
+  --_switch-thumb-size-checked: var(--ui-switch-thumb-size-checked, var(--md-sys-measurement-space300));
+  --_switch-thumb-size-pressed: var(--ui-switch-thumb-size-pressed, 28px);
+  --_switch-thumb-size: var(--_switch-thumb-size-unchecked);
+  --_switch-thumb-travel: calc(var(--_switch-track-width) - var(--_switch-track-height));
+  --_switch-icon-size: var(--ui-switch-icon-size, var(--md-sys-measurement-space200));
+  --_switch-state-layer-size: var(--ui-switch-state-layer-size, var(--md-sys-measurement-space500));
+
+  /* 动效与状态层 */
+  --_switch-transition-duration: var(--ui-switch-transition-duration, var(--md-sys-motion-duration-short2));
+  --_switch-thumb-transition-duration: var(--ui-switch-thumb-transition-duration, var(--md-sys-motion-duration-medium1));
+  --_switch-transition-easing: var(--ui-switch-transition-easing, var(--md-sys-motion-easing-standard));
+  --_switch-hover-state-opacity: var(--md-sys-state-hover-state-layer-opacity);
+  --_switch-focus-state-opacity: var(--md-sys-state-focus-state-layer-opacity);
+  --_switch-pressed-state-opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  --_switch-focus-ring-color: var(--ui-switch-focus-ring-color, var(--md-sys-color-secondary));
+
+  /* 禁用态基础 token */
+  --_switch-disabled-container-opacity: var(--md-sys-state-disabled-container-opacity);
+  --_switch-disabled-content-opacity: var(--md-sys-state-disabled-content-opacity);
+
+  /* 默认未选中态视觉变量（M3 Unselected Switch） */
+  --_switch-track-bg: var(--ui-switch-track-bg, var(--md-sys-color-surface-container-highest));
+  --_switch-track-border-color: var(--ui-switch-track-border-color, var(--md-sys-color-outline));
+  --_switch-thumb-bg: var(--ui-switch-thumb-bg, var(--md-sys-color-outline));
+  --_switch-thumb-hover-bg: var(--ui-switch-thumb-hover-bg, var(--md-sys-color-on-surface-variant));
+  --_switch-icon-color: var(--ui-switch-icon-color, var(--md-sys-color-surface-container-highest));
+  --_switch-state-layer-color: var(--ui-switch-state-layer-color, var(--md-sys-color-on-surface));
+
+  /* 尺寸映射 */
+  &[data-size='sm'] {
+    --_switch-track-width: var(--ui-switch-track-width, var(--md-sys-measurement-space500));
+    --_switch-track-height: var(--ui-switch-track-height, var(--md-sys-measurement-space300));
+    --_switch-thumb-size-unchecked: var(--ui-switch-thumb-size-unchecked, var(--md-sys-measurement-space150));
+    --_switch-thumb-size-unchecked-icon: var(--ui-switch-thumb-size-unchecked-icon, 18px);
+    --_switch-thumb-size-checked: var(--ui-switch-thumb-size-checked, 18px);
+    --_switch-thumb-size-pressed: var(--ui-switch-thumb-size-pressed, var(--md-sys-measurement-space250));
+    --_switch-icon-size: var(--ui-switch-icon-size, var(--md-sys-measurement-space150));
+    --_switch-state-layer-size: var(--ui-switch-state-layer-size, var(--md-sys-measurement-space400));
+  }
+
+  &[data-size='lg'] {
+    --_switch-track-width: var(--ui-switch-track-width, 60px);
+    --_switch-track-height: var(--ui-switch-track-height, var(--md-sys-measurement-space450));
+    --_switch-thumb-size-unchecked: var(--ui-switch-thumb-size-unchecked, 18px);
+    --_switch-thumb-size-unchecked-icon: var(--ui-switch-thumb-size-unchecked-icon, 28px);
+    --_switch-thumb-size-checked: var(--ui-switch-thumb-size-checked, 28px);
+    --_switch-thumb-size-pressed: var(--ui-switch-thumb-size-pressed, var(--md-sys-measurement-space400));
+    --_switch-icon-size: var(--ui-switch-icon-size, 18px);
+    --_switch-state-layer-size: var(--ui-switch-state-layer-size, 44px);
+  }
+
+  /* 未选中态包含图标时，M3 规范滑块放大至 24dp */
+  &[data-has-unchecked-icon] {
+    --_switch-thumb-size: var(--_switch-thumb-size-unchecked-icon);
+  }
+
+  /* 颜色映射（对应 @zidian-ui/token colorContract 语义色） */
+  &[data-color='primary'] {
+    --_switch-color: var(--md-sys-color-primary);
+    --_switch-on-color: var(--md-sys-color-on-primary);
+    --_switch-container-color: var(--md-sys-color-primary-container);
+    --_switch-on-container-color: var(--md-sys-color-on-primary-container);
+  }
+
+  &[data-color='secondary'] {
+    --_switch-color: var(--md-sys-color-secondary);
+    --_switch-on-color: var(--md-sys-color-on-secondary);
+    --_switch-container-color: var(--md-sys-color-secondary-container);
+    --_switch-on-container-color: var(--md-sys-color-on-secondary-container);
+  }
+
+  &[data-color='tertiary'] {
+    --_switch-color: var(--md-sys-color-tertiary);
+    --_switch-on-color: var(--md-sys-color-on-tertiary);
+    --_switch-container-color: var(--md-sys-color-tertiary-container);
+    --_switch-on-container-color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  &[data-color='error'] {
+    --_switch-color: var(--md-sys-color-error);
+    --_switch-on-color: var(--md-sys-color-on-error);
+    --_switch-container-color: var(--md-sys-color-error-container);
+    --_switch-on-container-color: var(--md-sys-color-on-error-container);
+  }
+
+  &[data-color='success'] {
+    --_switch-color: var(--md-sys-color-success);
+    --_switch-on-color: var(--md-sys-color-on-success);
+    --_switch-container-color: var(--md-sys-color-success-container);
+    --_switch-on-container-color: var(--md-sys-color-on-success-container);
+  }
+
+  &[data-color='warning'] {
+    --_switch-color: var(--md-sys-color-warning);
+    --_switch-on-color: var(--md-sys-color-on-warning);
+    --_switch-container-color: var(--md-sys-color-warning-container);
+    --_switch-on-container-color: var(--md-sys-color-on-warning-container);
+  }
+
+  &[data-color='info'] {
+    --_switch-color: var(--md-sys-color-info);
+    --_switch-on-color: var(--md-sys-color-on-info);
+    --_switch-container-color: var(--md-sys-color-info-container);
+    --_switch-on-container-color: var(--md-sys-color-on-info-container);
+  }
+
+  /* 选中态 token 覆写（M3 Selected Switch） */
+  &[data-checked] {
+    --_switch-thumb-size: var(--_switch-thumb-size-checked);
+    --_switch-track-bg: var(--ui-switch-checked-track-bg, var(--_switch-color));
+    --_switch-track-border-color: var(--ui-switch-checked-track-border-color, transparent);
+    --_switch-thumb-bg: var(--ui-switch-checked-thumb-bg, var(--_switch-on-color));
+    --_switch-thumb-hover-bg: var(--ui-switch-checked-thumb-hover-bg, var(--_switch-container-color));
+    --_switch-icon-color: var(--ui-switch-checked-icon-color, var(--_switch-on-container-color));
+    --_switch-state-layer-color: var(--ui-switch-checked-state-layer-color, var(--_switch-color));
+  }
+
+  /* 禁用态 token 覆写（M3 Disabled Switch） */
+  &[data-disabled] {
+    --_switch-track-bg: color-mix(
+      in srgb,
+      var(--md-sys-color-surface-container-highest) calc(var(--_switch-disabled-container-opacity) * 100%),
+      transparent
+    );
+    --_switch-track-border-color: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) calc(var(--_switch-disabled-container-opacity) * 100%),
+      transparent
+    );
+    --_switch-thumb-bg: color-mix(
+      in srgb,
+      var(--md-sys-color-on-surface) calc(var(--_switch-disabled-content-opacity) * 100%),
+      transparent
+    );
+    --_switch-thumb-hover-bg: var(--_switch-thumb-bg);
+    --_switch-icon-color: color-mix(
+      in srgb,
+      var(--md-sys-color-surface-container-highest) calc(var(--_switch-disabled-content-opacity) * 100%),
+      transparent
+    );
+
+    &[data-checked] {
+      --_switch-track-bg: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) calc(var(--_switch-disabled-container-opacity) * 100%),
+        transparent
+      );
+      --_switch-track-border-color: transparent;
+      --_switch-thumb-bg: var(--md-sys-color-surface);
+      --_switch-thumb-hover-bg: var(--md-sys-color-surface);
+      --_switch-icon-color: color-mix(
+        in srgb,
+        var(--md-sys-color-on-surface) calc(var(--_switch-disabled-content-opacity) * 100%),
+        transparent
+      );
+    }
+  }
+}
